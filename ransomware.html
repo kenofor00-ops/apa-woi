@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Alert</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+        
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading-container {
+            width: 100%;
+            margin: 30px 0;
+        }
+        
+        .loading-bar {
+            width: 100%;
+            height: 30px;
+            background-color: #222;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-progress {
+            height: 100%;
+            width: 0%;
+            background-color: #f00;
+            transition: width 0.5s ease;
+        }
+        
+        .loading-text {
+            margin-top: 10px;
+            font-size: 18px;
+        }
+        
+        .warning {
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        
+        .message {
+            font-size: 18px;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+        
+        .final-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .image-container {
+            margin-bottom: 30px;
+        }
+        
+        .image-container img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            filter: grayscale(100%);
+            object-fit: cover;
+        }
+        
+        .footer {
+            font-size: 32px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #f00;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            animation: pulse 2s infinite;
+            margin-bottom: 25px;
+        }
+        
+        .poem {
+            font-size: 16px;
+            color: #ccc;
+            font-style: italic;
+            max-width: 500px;
+            line-height: 1.6;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeIn 2s forwards 1s;
+            text-align: center;
+        }
+        
+        .poem-line {
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .blink {
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="loadingScreen">
+            <h1 class="warning blink">PERINGATAN KEAMANAN SISTEM</h1>
+            
+            <div class="message">
+                <p>Handphone Anda telah terenkripsi oleh ransomware.</p>
+                <p>Semua file Anda telah dikunci dengan enkripsi AES-256.</p>
+                <p>Jangan matikan atau restart Handphone Anda!</p>
+            </div>
+            
+            <div class="loading-container">
+                <div class="loading-bar">
+                    <div class="loading-progress" id="progressBar"></div>
+                </div>
+                <div class="loading-text" id="loadingText">Memulai proses enkripsi... 0%</div>
+            </div>
+        </div>
+        
+        <div class="final-screen" id="finalScreen">
+            <div class="image-container">
+                <img src="https://files.catbox.moe/gek1ao.gif" alt="Ransomware Warning">
+            </div>
+            <div class="footer">Ransomware Attack</div>
+            <div class="poem" id="poemText">
+                <span class="poem-line">Di tampar Ambativasi</span>
+                <span class="poem-line">Di sembuhkan Mr.Ironi</span>
+                <span class="poem-line">Terkadang membuatku sadar</span>
+                <span class="poem-line">Diriku yang sehitam mas Rusdi</span>
+                <span class="poem-line">Tak pantas memilikimu yang seputih muani</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBar = document.getElementById('progressBar');
+            const loadingText = document.getElementById('loadingText');
+            const loadingScreen = document.getElementById('loadingScreen');
+            const finalScreen = document.getElementById('finalScreen');
+            
+            let progress = 0;
+            const interval = setInterval(function() {
+                progress += Math.random() * 5;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                
+                if (progress < 30) {
+                    loadingText.textContent = 'Memindai file sistem... ' + Math.floor(progress) + '%';
+                } else if (progress < 60) {
+                    loadingText.textContent = 'Mengenkripsi file dokumen... ' + Math.floor(progress) + '%';
+                } else if (progress < 90) {
+                    loadingText.textContent = 'Mengenkripsi file media... ' + Math.floor(progress) + '%';
+                } else {
+                    loadingText.textContent = 'Menyelesaikan proses... ' + Math.floor(progress) + '%';
+                }
+                
+                if (progress === 100) {
+                    clearInterval(interval);
+                    setTimeout(function() {
+                        loadingText.textContent = 'Enkripsi selesai!';
+                        progressBar.style.backgroundColor = '#f00';
+                        
+                        // Tampilkan final screen
+                        setTimeout(function() {
+                            loadingScreen.style.display = 'none';
+                            finalScreen.style.display = 'flex';
+                            finalScreen.classList.add('fade-in');
+                        }, 1000);
+                    }, 500);
+                }
+            }, 200);
+        });
+    </script>
+</body>
+</html>
